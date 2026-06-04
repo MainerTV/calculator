@@ -19,18 +19,18 @@ function App() {
   return (
     <>
       <div>
-        <input value={num1} onChange={(event) => setNum1(event.target.value)} />
+        <input type="number" value={num1} onChange={(event) => setNum1(event.target.value)} />
         <select value={op} onChange={(event) => setOp(event.target.value)}>
           <option value="+">+</option>
           <option value="-">-</option>
           <option value="*">*</option>
           <option value="/">/</option>
         </select>
-        <input value={num2} onChange={(event) => setNum2(event.target.value)} />
+        <input type="number" value={num2} onChange={(event) => setNum2(event.target.value)} />
         <button onClick={calc}>Посчитать</button>
       </div>
       <div>
-        Результат: {res}
+        Ответ: {res}
       </div>
     </>
   );

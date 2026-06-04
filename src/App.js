@@ -1,24 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
 function App() {
+  const [num1, setNum1] = useState('');
+  const [num2, setNum2] = useState('');
+  const [op, setOp] = useState('+');
+  const [res, setRes] = useState('');
+
+  const calc = () => {
+    const n1 = Number(num1);
+    const n2 = Number(num2);
+
+    if (op === '+') setRes(n1 + n2);
+    if (op === '-') setRes(n1 - n2);
+    if (op === '*') setRes(n1 * n2);
+    if (op === '/') setRes(n2 !== 0 ? n1 / n2 : 'Делить на ноль нельзя 0');
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <div>
+        <input value={num1} onChange={(event) => setNum1(event.target.value)} />
+        <select value={op} onChange={(event) => setOp(event.target.value)}>
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+        <input value={num2} onChange={(event) => setNum2(event.target.value)} />
+        <button onClick={calc}>Посчитать</button>
+      </div>
+      <div>
+        Результат: {res}
+      </div>
+    </>
   );
 }
 
